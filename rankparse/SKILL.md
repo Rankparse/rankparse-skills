@@ -98,8 +98,8 @@ The agent selects the right tool based on the user's request. No manual tool sel
 | `get_site_context` | `site_id` | Free |
 | `run_site_audit` / `get_site_audit` | `site_id` | Included (Pro/Agency/Paid) |
 | `get_gsc_top_queries` / `get_gsc_quick_wins` | `site`, `startDate`, `endDate` | Free (connected GSC) |
-| `get_bing_top_queries` / `get_yandex_search_queries` | `site` | Free (connected Bing/Yandex) |
-| `get_tracked_keywords` / `list_ai_answer_questions` | `site_id` | Free |
+| `get_bing_top_queries` / `get_yandex_top_queries` | `site` | Free (connected Bing/Yandex) |
+| `list_tracked_keywords` / `list_ai_answer_questions` | `site_id` | Free |
 
 ## Procedure
 
