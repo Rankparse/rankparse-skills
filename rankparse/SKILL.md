@@ -1,35 +1,36 @@
 ---
 name: rankparse
-description: Fetch SEO signals for any domain via RankParse MCP.
-version: 1.0.0
+description: Run SEO audits, Search Console/Bing/Yandex analytics, rank tracking, AI answer checks, backlink research, and guided SEO Playbooks via RankParse MCP.
+version: 1.1.0
 author: abhibavishi
 license: MIT-0
 platforms: [linux, macos, windows]
 metadata:
   hermes:
-    tags: [seo, backlinks, mcp, domain-authority, link-building]
+    tags: [seo, backlinks, mcp, search-console, site-audit, rank-tracking, ai-answers, playbooks]
     category: research
     related_skills: [duckduckgo-search, scrapling]
 ---
 
 # RankParse Skill
 
-RankParse exposes 18 SEO tools over MCP — backlinks, domain authority, tech stack, referring domains, competitor overlap, and more. All data is sourced from pre-processed Common Crawl snapshots. No subscription required; credits from $0.009/call.
+RankParse exposes **157 SEO & workflow tools** and **6 guided SEO Playbooks** over MCP (`https://mcp.rankparse.com/mcp` with `X-API-Key`, or `https://connect.rankparse.com/mcp` OAuth connector with 28 read-only tools):
+
+- **Playbooks & Site Context:** `get_seo_playbook` (`seo_audit`, `competitor_analysis`, `keyword_research`, `link_prospecting`, `ai_visibility_audit`, `weekly_report`), `whoami`, `get_site_context`, `update_site_context`, `get_client_report`, `get_action_plan`, `update_action_item`
+- **Multi-page Site Audits & Issues:** `run_site_audit`, `get_site_audit`, `get_site_audit_issues`, `get_site_audit_pages`, `list_site_issues`, `get_ai_visibility`
+- **Google Search Console, Bing & Yandex Webmaster:** top queries/pages, `get_gsc_quick_wins`, `get_gsc_cannibalization`, URL inspection, crawl health (free with connected property)
+- **Rank Tracking, Data Wallet & Content Briefs:** tracked keyword positions, `import_tracked_keywords`, `check_live_serp`, `get_serp_history`, `get_competitor_keywords`, `enrich_keyword_metrics` (BYO SE Ranking), `analyze_content_gap`, `generate_content_brief`, `list_content_briefs`, plus AI Answers citation checks (BYO Claude/ChatGPT/Azure OpenAI/Perplexity Sonar)
+- **Common Crawl Link Graph & Domain Intelligence:** backlinks, domain authority, tech stack, competitor link gap/overlap, anchor text, status codes
 
 ## When to Use
 
 Use this skill when the user asks about:
 
-- Backlinks to a domain or page
-- Domain authority or trust score
-- Referring domains and anchor text distribution
-- Which pages on a site earn the most inbound links
-- Domains linking to multiple competitors (link gap / overlap)
-- Shared linkers between two domains
-- Similar domains for outreach prospecting
-- Tech stack a site is running
-- Page metadata (title, description, canonical, OG tags)
-- Crawl history, status codes, or content types
+- Running a full technical **SEO audit** or finding **quick-win keywords** on an owned site
+- Checking **Google Search Console**, **Bing Webmaster Tools**, or **Yandex Webmaster** clicks, impressions, cannibalization, or indexing status
+- Tracking **keyword rankings** or checking **AI Answers** citations in Claude/ChatGPT
+- Backlinks, referring domains, anchor text, or competitor link gap / overlap
+- Tech stack, page metadata, domain authority, or outreach prospecting with Inbox approval (`propose_outreach_send`, `propose_indexnow_submit`)
 
 ## Prerequisites
 
@@ -91,8 +92,20 @@ The agent selects the right tool based on the user's request. No manual tool sel
 | `get_domain_overlap` | `domains[]` | 5 |
 | `get_link_intersect` | `domain_a`, `domain_b` | 5 |
 | `get_similar_domains` | `domain`, `limit` | 5 |
+| `whoami` | — | Free |
+| `get_seo_playbook` | `name` | Free |
+| `record_playbook_run` | `playbook`, `site_id` | Free |
+| `get_site_context` | `site_id` | Free |
+| `run_site_audit` / `get_site_audit` | `site_id` | Included (Pro/Agency/Paid) |
+| `get_gsc_top_queries` / `get_gsc_quick_wins` | `site`, `startDate`, `endDate` | Free (connected GSC) |
+| `get_bing_top_queries` / `get_yandex_search_queries` | `site` | Free (connected Bing/Yandex) |
+| `get_tracked_keywords` / `list_ai_answer_questions` | `site_id` | Free |
 
 ## Procedure
+
+### Guided workflows (recommended)
+
+Start by calling `whoami()` and `get_site_context(site_id)` for owned websites, or fetch a step-by-step recipe with `get_seo_playbook(name: "seo_audit" | "competitor_analysis" | "keyword_research" | "link_prospecting" | "ai_visibility_audit" | "weekly_report")`.
 
 ### Competitor link gap analysis
 
